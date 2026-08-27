@@ -25,8 +25,8 @@
   "sheet": {
     "spreadsheet_id": "1gvzrBqyZKBhAkr0UWF7_8r2hRU5um26SZaLkHk5sOdY",
     "tab": "london_sales",
-    "apps_script_url": "TODO_PASTE_WEB_APP_URL_FROM_docs_setup.md",
-    "apps_script_secret": "TODO_SAME_SECRET_AS_IN_apps-script_Code.gs"
+    "apps_script_url": "https://script.google.com/macros/s/AKfycbyuRdSM2Tw7TlS-GlHUXaTpyyKb4GtPP_CCJVoSNfN_j1dCyGHlvY2AwoXRXHeOCmtm2A/exec",
+    "apps_script_secret": "sevimsoffice"
   },
 
   "email": {
