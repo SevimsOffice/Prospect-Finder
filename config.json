@@ -2,10 +2,21 @@
   "$comment": "Prospect Finder — daily London sales outreach automation. Edit the TODO values after setup (see docs/setup.md).",
 
   "run": {
-    "daily_cap": 10,
+    "$comment": "SAFE MODE — aiandtech.cloud was suspended for spam-like volume. Start low, ramp slowly, keep it human-paced. daily_cap is the ceiling for TODAY; the effective cap is the smaller of daily_cap and the warmup_ramp value for the current day.",
+    "daily_cap": 3,
     "send_mode": "auto",
     "timezone": "Europe/London",
-    "stop_if_credits_below": 10
+    "stop_if_credits_below": 5,
+    "warmup_start_date": "TODO_SET_YYYY-MM-DD_ON_FIRST_LIVE_RUN",
+    "warmup_ramp": [
+      { "from_day": 1, "cap": 3 },
+      { "from_day": 8, "cap": 5 },
+      { "from_day": 15, "cap": 8 }
+    ],
+    "pace_minutes_between_sends": [3, 8],
+    "send_window_local": "09:00-16:00",
+    "pause_if_recent_bounces_at_least": 2,
+    "skip_role_based_emails": true
   },
 
   "icp": {

@@ -4,15 +4,23 @@ You are running the daily London-sales outreach job for Sevim (AI & Tech). Follo
 exactly, in order. Read `config.json`, `agent/icp.md`, and `agent/email-template.md` from this
 repo first. Obey `daily_cap` and never exceed it. Surface Apollo credit info at the end.
 
-## 0. Load config
-Read `config.json`. Key values: `run.daily_cap`, `run.stop_if_credits_below`, `icp.*`,
-`sheet.*`, `email.*`, `offer.*`.
+## 0. Load config + compute today's cap (SAFE MODE)
+Read `config.json`. Key values: `run.*`, `icp.*`, `sheet.*`, `email.*`, `offer.*`.
+- **Effective cap** = min(`run.daily_cap`, warmup value for today). Warmup value = the `cap` of the
+  latest `run.warmup_ramp` entry whose `from_day` ≤ (days since `run.warmup_start_date`, inclusive
+  of day 1). If `warmup_start_date` is still `TODO_...`, use `run.daily_cap` and remind Sevim to set it.
+- This is a deliberately low, ramped volume: aiandtech.cloud was suspended for spam-like sending, so
+  we stay well under the radar and grow slowly.
 
-## 1. Preflight — credits
-Call `apollo_users_api_profile` with `include_credit_usage=true`.
-- If `num_credits_remaining` < `run.stop_if_credits_below`: send Sevim a heads-up email (via the
-  Hostinger send step below, `to: sevim@aiandtech-info.com`) saying credits are low, then STOP.
-- Otherwise note the starting balance.
+## 1. Preflight — credits + bounce check
+1. Call `apollo_users_api_profile` with `include_credit_usage=true`. If `num_credits_remaining`
+   < `run.stop_if_credits_below`: email Sevim a heads-up (`to: sevim@aiandtech-info.com`) and STOP.
+2. **Bounce/abuse check:** search the sending mailbox for recent bounces —
+   `email_call_api_write` → `POST /api/v1/mailboxes/{id}/folders/INBOX/messages/search` for
+   `Mailer-Daemon` / `postmaster` / `Delivery Status` since the last run. If the count ≥
+   `run.pause_if_recent_bounces_at_least`, **pause sending**, email Sevim, and STOP — high bounces
+   are what get an account suspended.
+3. Otherwise note the starting credit balance.
 
 ## 2. Dedupe set
 Read the sheet via Google Drive `read_file_content` (fileId = `sheet.spreadsheet_id`). From the
@@ -21,9 +29,12 @@ Read the sheet via Google Drive `read_file_content` (fileId = `sheet.spreadsheet
 ## 3. Find prospects (Apollo)
 Call `apollo_mixed_people_api_search` with the filters from `icp.md`
 (`person_locations`, `person_titles`, `person_seniorities`, `per_page: 25`).
-Walk the results and keep only people NOT in the dedupe set, until you have `daily_cap` (10) of them.
-For each kept person, reveal the work email (native reveal). Skip anyone whose email can't be
-revealed — do NOT burn a credit on locked/guessed emails, and pull the next candidate instead.
+Walk the results and keep only people NOT in the dedupe set, until you have **the effective cap**
+(from step 0) of them. For each kept person, reveal the work email (native reveal). **Skip** anyone
+whose email can't be revealed (don't burn a credit on locked/guessed), AND — because
+`run.skip_role_based_emails` is true — skip role-based/generic addresses (`info@`, `sales@`,
+`admin@`, `contact@`, `hello@`, `office@`); prefer a personal work address. Pull the next candidate
+to backfill.
 
 ## 4. Write each prospect to the sheet
 For each of the 10 people, append a row by calling the Apps Script Web App with `WebFetch` (GET):
@@ -44,7 +55,9 @@ For each prospect, using `agent/email-template.md`:
   body: `{ "to": ["<prospect email>"], "displayName": "Sevim Durmus",
            "subject": "<subject>", "text": "<body>" }`
   Expect HTTP 204.
-- Space sends slightly (they don't all need to fire in the same second).
+- **Pacing (SAFE MODE):** only send inside `run.send_window_local`; wait a random
+  `run.pace_minutes_between_sends` (e.g. 3–8 min) between each send so it looks human and never
+  bursts. Never send all in the same second.
 
 ## 6. Mark sent
 After a successful send, call the Apps Script Web App again to stamp the row:
@@ -59,8 +72,9 @@ credit balance **before and after** (from the profile call). If any step failed,
 If credits are now below `stop_if_credits_below`, note that tomorrow's run will pause.
 
 ## Guardrails
-- Never exceed `daily_cap` sends in one run.
-- Never email an address already present in the sheet.
+- Never exceed the **effective cap** (step 0) sends in one run.
+- Never email an address already present in the sheet, or a role-based/generic address.
+- Never burst — respect the send window + pacing. High volume/bounces = account suspension.
 - Plain text only; include the opt-out line + postal address from the template.
 - If the Apps Script URL or mailbox_resource_id are still `TODO_...`, STOP and tell Sevim setup
   isn't finished (see `docs/setup.md`).

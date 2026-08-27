@@ -49,9 +49,20 @@ dry-run tests.
 The daily run is a persistent Claude cloud routine (created via the `schedule` skill) that runs
 `agent/daily-run.md` at ~08:57 Europe/London. It keeps running daily without anyone re-scheduling it.
 
-## Limits & safety
-- **10 emails/day** hard cap. Plain text, personalized, with an opt-out line + postal address
-  (UK PECR/GDPR).
-- Apollo credits are **monthly (~85), not daily** — 10/day drains the pool in ~8 days. Tune
-  `run.daily_cap` in `config.json`.
-- New sending domain → warm up gradually; deliverability depends on the DNS records in `docs/setup.md`.
+## Limits & safety (SAFE MODE)
+The sister domain `aiandtech.cloud` was **suspended by Hostinger for spam-like volume**. This
+project runs deliberately conservative so `aiandtech-info.com` doesn't meet the same fate:
+- **Ramped volume:** starts at **3 emails/day**, grows to 5 then 8 over three weeks
+  (`run.warmup_ramp`). No bursts — sends are spaced 3–8 min apart inside a 09:00–16:00 window.
+- **Bounce circuit-breaker:** the run checks the mailbox for recent bounces and pauses if it sees
+  ≥ 2 — high bounce rates are what trigger suspensions.
+- **Quality filters:** skips role-based addresses (`info@`, `sales@`…), requires a real revealed
+  email, 100% personalized, plain text, opt-out line + postal address (UK PECR/GDPR).
+- **Deliverability depends on DNS:** SPF/DKIM/DMARC for `aiandtech-info.com` must be live
+  (`docs/setup.md`).
+- Apollo credits are **monthly (~85), not daily** — at 3/day the pool lasts ~4 weeks. Tune
+  `run.daily_cap` / `run.warmup_ramp` in `config.json`.
+
+> **Note:** Hostinger shared email hosting isn't built for cold outbound; safe mode reduces but does
+> not eliminate suspension risk. For scaling, a dedicated cold-email ESP (separate domain + warmup)
+> is the durable path.
