@@ -1,0 +1,5 @@
+# Local secrets / scratch — never commit resolved secrets
+*.local
+.env
+.DS_Store
+node_modules/

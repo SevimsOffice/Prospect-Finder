@@ -1,0 +1,44 @@
+{
+  "$comment": "Prospect Finder — daily London sales outreach automation. Edit the TODO values after setup (see docs/setup.md).",
+
+  "run": {
+    "daily_cap": 10,
+    "send_mode": "auto",
+    "timezone": "Europe/London",
+    "stop_if_credits_below": 10
+  },
+
+  "icp": {
+    "person_locations": ["London, England, United Kingdom"],
+    "person_titles": [
+      "Sales Development Representative",
+      "Business Development Representative",
+      "Account Executive",
+      "Sales Executive",
+      "Sales Manager",
+      "Head of Sales"
+    ],
+    "person_seniorities": ["entry", "senior", "manager", "head"],
+    "exclude_titles": ["Sales Assistant", "Retail Sales", "Car Sales", "Sales Advisor"]
+  },
+
+  "sheet": {
+    "spreadsheet_id": "1gvzrBqyZKBhAkr0UWF7_8r2hRU5um26SZaLkHk5sOdY",
+    "tab": "london_sales",
+    "apps_script_url": "TODO_PASTE_WEB_APP_URL_FROM_docs_setup.md",
+    "apps_script_secret": "TODO_SAME_SECRET_AS_IN_apps-script_Code.gs"
+  },
+
+  "email": {
+    "sender": "sevim@aiandtech-info.com",
+    "display_name": "Sevim Durmus",
+    "mailbox_resource_id": "TODO_RESOURCE_ID_FOR_aiandtech-info.com",
+    "reply_to": "sevim@aiandtech-info.com"
+  },
+
+  "offer": {
+    "company": "AI & Tech",
+    "website": "https://aiandtech.cloud",
+    "one_liner": "AI agents that do the prospecting, research and personalization so sales teams book more meetings with less manual work."
+  }
+}
