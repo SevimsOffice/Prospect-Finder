@@ -36,6 +36,10 @@ Poll until it returns a preview pool. Then ask it (same `task_id`) to **reveal t
 effective-cap number of people who are NOT already in the sheet**. Rules:
 - Only reveal up to the **effective cap** (step 0) — each reveal costs ~1 lead credit.
 - **Skip** anyone whose email can't be revealed (don't burn a credit on locked/guessed).
+- **Deliverability filter (SAFE MODE):** prefer **verified** emails. Apollo may return an
+  `Extrapolated` / low-confidence (pattern-guessed) address — these bounce more often, and bounces
+  are what get the account suspended. In safe mode, skip Extrapolated/low-confidence emails (or cap
+  them hard); only send to verified/high-confidence addresses.
 - Because `run.skip_role_based_emails` is true, skip role-based/generic addresses (`info@`, `sales@`,
   `admin@`, `contact@`, `hello@`, `office@`); prefer a personal work address. Backfill from the pool.
 - Surface the `mcp_credits` block (estimated + actual spend + new balance) in the summary.
