@@ -1,5 +1,11 @@
 # Prospect Finder
 
+> **LIVE** since 2026-08-28. Daily cloud routine `trig_015nsF8u6zwXKjGdCVQsjBnY`
+> (manage: https://claude.ai/code/routines/trig_015nsF8u6zwXKjGdCVQsjBnY) runs 06:00 UTC / 09:00
+> Europe-Istanbul, connectors: Apollo.io + Google Drive + Hostinger Mail. Sends from
+> `sevim@aiandtech-info.com`. Sourcing uses `apollo_agent_find_prospects` (the raw Apollo
+> `api_search` is blocked on the Free plan).
+
 A hands-off **daily London sales-outreach engine**. Every morning it uses the Apollo free-credit
 pool to find London-based sales professionals, logs them to a Google Sheet, and auto-sends a
 personalized cold email from a Hostinger mailbox — all driven by a scheduled Claude agent using
