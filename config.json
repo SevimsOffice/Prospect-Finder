@@ -7,7 +7,7 @@
     "send_mode": "auto",
     "timezone": "Europe/London",
     "stop_if_credits_below": 5,
-    "warmup_start_date": "TODO_SET_YYYY-MM-DD_ON_FIRST_LIVE_RUN",
+    "warmup_start_date": "2026-08-28",
     "warmup_ramp": [
       { "from_day": 1, "cap": 3 },
       { "from_day": 8, "cap": 5 },
