@@ -13,8 +13,8 @@
       { "from_day": 8, "cap": 5 },
       { "from_day": 15, "cap": 8 }
     ],
-    "pace_minutes_between_sends": [3, 8],
-    "send_window_local": "09:00-16:00",
+    "pace_minutes_between_sends": [30, 30],
+    "send_window_local": "09:00-18:00",
     "pause_if_recent_bounces_at_least": 2,
     "skip_role_based_emails": true
   },
