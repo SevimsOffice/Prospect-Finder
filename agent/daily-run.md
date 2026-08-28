@@ -27,14 +27,18 @@ Read the sheet via Google Drive `read_file_content` (fileId = `sheet.spreadsheet
 `london_sales` tab, collect every existing `email` and `kisi_adi`+`firma`. This is the exclusion set.
 
 ## 3. Find prospects (Apollo)
-Call `apollo_mixed_people_api_search` with the filters from `icp.md`
-(`person_locations`, `person_titles`, `person_seniorities`, `per_page: 25`).
-Walk the results and keep only people NOT in the dedupe set, until you have **the effective cap**
-(from step 0) of them. For each kept person, reveal the work email (native reveal). **Skip** anyone
-whose email can't be revealed (don't burn a credit on locked/guessed), AND — because
-`run.skip_role_based_emails` is true — skip role-based/generic addresses (`info@`, `sales@`,
-`admin@`, `contact@`, `hello@`, `office@`); prefer a personal work address. Pull the next candidate
-to backfill.
+**Use `apollo_agent_find_prospects`** — the raw `mixed_people/api_search` endpoint is blocked on this
+Free plan (`API_INACCESSIBLE`), but the agent finder works. Create a task with a natural-language
+instruction describing the ICP from `icp.md` (London + the sales titles), e.g.:
+> "Find people in London in sales/outreach roles — SDRs, BDRs, account executives, sales executives,
+> sales managers and heads of sales."
+Poll until it returns a preview pool. Then ask it (same `task_id`) to **reveal the work email for the
+effective-cap number of people who are NOT already in the sheet**. Rules:
+- Only reveal up to the **effective cap** (step 0) — each reveal costs ~1 lead credit.
+- **Skip** anyone whose email can't be revealed (don't burn a credit on locked/guessed).
+- Because `run.skip_role_based_emails` is true, skip role-based/generic addresses (`info@`, `sales@`,
+  `admin@`, `contact@`, `hello@`, `office@`); prefer a personal work address. Backfill from the pool.
+- Surface the `mcp_credits` block (estimated + actual spend + new balance) in the summary.
 
 ## 4. Write each prospect to the sheet
 For each of the 10 people, append a row by calling the Apps Script Web App with `WebFetch` (GET):

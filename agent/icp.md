@@ -7,14 +7,17 @@ sales / outreach. These are the people who feel the pain our offer removes.
 and personalization. A salesperson who spends hours each day researching and writing outreach
 is the person who most immediately values that.
 
-## Apollo filters (used in `apollo_mixed_people_api_search`)
+## Apollo sourcing (via `apollo_agent_find_prospects`)
+
+> The raw `mixed_people/api_search` API is **blocked on the Free plan** (`API_INACCESSIBLE`).
+> Use the `apollo_agent_find_prospects` agent tool instead — verified working, ~36,660 matches for
+> this ICP. Pass the target as natural language; the agent maps it to Apollo filters itself.
 
 | Field | Value |
 |---|---|
-| `person_locations` | `["London, England, United Kingdom"]` |
-| `person_titles` | SDR, BDR, Account Executive, Sales Executive, Sales Manager, Head of Sales |
-| `person_seniorities` | entry, senior, manager, head |
-| page size | enough to yield **10 NEW** people after dedupe (start `per_page: 25`) |
+| Location | London, United Kingdom |
+| Titles | SDR, BDR, Account Executive, Sales Executive, Sales Manager, Head of Sales |
+| Reveal | only for the effective-cap number of NEW people; ~1 lead credit each |
 
 **Exclude / bad fit:** retail sales, car sales, "sales assistant/advisor" (shop-floor roles),
 anyone already in the `london_sales` sheet tab (dedupe by email, then by name+company).
