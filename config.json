@@ -3,17 +3,15 @@
 
   "run": {
     "$comment": "SAFE MODE — aiandtech.cloud was suspended for spam-like volume. Start low, ramp slowly, keep it human-paced. daily_cap is the ceiling for TODAY; the effective cap is the smaller of daily_cap and the warmup_ramp value for the current day.",
-    "daily_cap": 3,
+    "daily_cap": 5,
     "send_mode": "auto",
     "timezone": "Europe/London",
     "stop_if_credits_below": 5,
     "warmup_start_date": "2026-08-28",
     "warmup_ramp": [
-      { "from_day": 1, "cap": 3 },
-      { "from_day": 8, "cap": 5 },
-      { "from_day": 15, "cap": 8 }
+      { "from_day": 1, "cap": 5 }
     ],
-    "pace_minutes_between_sends": [30, 30],
+    "pace_minutes_between_sends": [5, 5],
     "send_window_local": "09:00-18:00",
     "pause_if_recent_bounces_at_least": 2,
     "skip_role_based_emails": true
