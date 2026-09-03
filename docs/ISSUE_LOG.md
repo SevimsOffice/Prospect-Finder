@@ -38,8 +38,15 @@
 | 2026-09-02 | Brian Sakala | ICONI Software | b.sakala@iconi.co.uk | 15 |
 | 2026-09-02 | Tom O'Flanagan | DoiT | tom.oflanagan@doit.com | 16 |
 | 2026-09-02 | Ethan Dimbleby | AlphaSense | edimbleby@alpha-sense.com | 17 |
+| 2026-09-03 | Alessandro Curello | Precisely | alessandro.curello@precisely.com | 18 |
+| 2026-09-03 | Michael Gery | Vanta | michael.gery@vanta.com | 19 |
+| 2026-09-03 | Henry Godson | Kota | henry@kota.io | 20 |
+| 2026-09-03 | Jakob Powell | Cloudflare | jakob@cloudflare.com | 21 |
+| 2026-09-03 | Tyler Brennan | Entrust | tyler.brennan@entrust.com | 22 |
 
 Not sent (sourced only): Mehdi Rabia (Flatpay) — row 2, extrapolated email, never emailed.
 Held in reserve: Scott Hermann (BDR, Aircall) — verified on Aug 31 but not sent (daily cap).
 
-_Last reconciled: 2026-09-02._
+**Recurrence:** ISSUE-001 recurred on 2026-09-03 (5 more sends not auto-logged), reconciled manually again. This confirms manual backfill is not a fix — the permanent fix is to **allowlist `script.google.com` + `script.googleusercontent.com`** in the cloud environment egress policy, or run a pull-based sync that lives outside the blocked environment.
+
+_Last reconciled: 2026-09-03._
