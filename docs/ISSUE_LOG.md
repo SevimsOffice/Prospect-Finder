@@ -1,7 +1,7 @@
 # Issue Log — Prospect Finder
 
 ## ISSUE-001 — Google Sheet not updating from cloud runs (egress block)
-- **Status:** Root cause identified · recurring · workaround in place · permanent fix pending
+- **Status:** Resolved 2026-10-12 (egress allowlist for `script.google.com` / `script.googleusercontent.com` applied; Apps Script `ping` works from cloud sessions)
 - **Discovered:** 2026-08-29 (first cloud run); confirmed on every cloud run since.
 - **Symptom:** The Google Sheet (`london_sales` tab) had not updated since **2026-08-29T12:39Z**, even though the daily routine was sending emails.
 - **Root cause:** The scheduled cloud environment's network **egress policy blocks outbound to `script.google.com`**. Every best-effort sheet write via the Apps Script Web App fails with `CONNECT tunnel failed, response 403` (`connect_rejected`, organization policy). MCP connectors (Apollo, Hostinger) keep working because they route through the MCP proxy; only arbitrary web egress (Bash `curl` to `script.google.com`) is blocked.
@@ -49,4 +49,71 @@ Held in reserve: Scott Hermann (BDR, Aircall) — verified on Aug 31 but not sen
 
 **Recurrence:** ISSUE-001 recurred on 2026-09-03 (5 more sends not auto-logged), reconciled manually again. This confirms manual backfill is not a fix — the permanent fix is to **allowlist `script.google.com` + `script.googleusercontent.com`** in the cloud environment egress policy, or run a pull-based sync that lives outside the blocked environment.
 
-_Last reconciled: 2026-09-03._
+**2026-10-13 reconciliation:** after the egress fix, 62 sends from 2026-09-04 → 2026-10-12 that had not been auto-logged were backfilled into the sheet (`gonderildi`, first name only, no Apollo credits spent) and the rows below were added. Apollo credits sat at 0 from 2026-09-19 → 2026-10-11 (daily runs stopped), and reset on 2026-10-11.
+
+| 2026-09-04 | Sayeb | Planet Mark | sayeb.ahmmed@planetmark.com | sheet (backfill) |
+| 2026-09-04 | Dino | Square | dinokatsaros@squareup.com | sheet (backfill) |
+| 2026-09-04 | Benny | Impact.Com | benny.fulton@impact.com | sheet (backfill) |
+| 2026-09-04 | Cillian | Carbonchain | cillian@carbonchain.com | sheet (backfill) |
+| 2026-09-04 | Liam | Glider Technology | liam.jones@glidertech.com | sheet (backfill) |
+| 2026-09-05 | Leo | Contentful | leo.krickelberg@contentful.com | sheet (backfill) |
+| 2026-09-05 | Joshua | Roller | josh.manlises@rollerdigital.com | sheet (backfill) |
+| 2026-09-05 | Aaron | Oyster | aaron.kowalski@oysterhr.com | sheet (backfill) |
+| 2026-09-05 | Ayo | Blue Prism | ayo.ogunyemi@blueprism.com | sheet (backfill) |
+| 2026-09-05 | Rtish | Sanity | rtish.vithlani@sanity.io | sheet (backfill) |
+| 2026-09-07 | Avantika | Dataiku | avantika.pal@dataiku.com | sheet (backfill) |
+| 2026-09-07 | Eduardo | Alliedoffsets | eduardo.lopez@alliedoffsets.com | sheet (backfill) |
+| 2026-09-07 | Tiffany | Vultr | tso@vultr.com | sheet (backfill) |
+| 2026-09-07 | Natalie | Splunk | nstanuszek@splunk.com | sheet (backfill) |
+| 2026-09-07 | Alexander | Thrive | aandrews@thrivenextgen.com | sheet (backfill) |
+| 2026-09-08 | Assay | Kisaco Research | assay.hagos@kisacoresearch.com | sheet (backfill) |
+| 2026-09-08 | Michael | Sokin | michael.martin@sokin.com | sheet (backfill) |
+| 2026-09-08 | Kieran | Aventur | kharrison@aventur.co.uk | sheet (backfill) |
+| 2026-09-08 | Tori | Influmetrix | tori@influmetrix.com | sheet (backfill) |
+| 2026-09-08 | Hani | Mimecast | hshirinpoor@mimecast.com | sheet (backfill) |
+| 2026-09-09 | Andrew | Advanced Navigation | andrew.morgan@advancednavigation.com | sheet (backfill) |
+| 2026-09-09 | Luke | Falcon Group | luke.precious@falcongrp.com | sheet (backfill) |
+| 2026-09-09 | Rob | Secureflag | rob.playfordwall@secureflag.com | sheet (backfill) |
+| 2026-09-09 | Donnell | Hireflow | donnell@hireflow.uk | sheet (backfill) |
+| 2026-09-09 | Muhammad | Remote | muhammad.oleolo@remote.com | sheet (backfill) |
+| 2026-09-12 | Aiden | Bisnow | aiden.smith@app.bisnow.com | sheet (backfill) |
+| 2026-09-12 | Abhinav | Ardoq | abhinav.das@ardoq.com | sheet (backfill) |
+| 2026-09-12 | Susana | Telana | snavarro@telana.com | sheet (backfill) |
+| 2026-09-12 | James | Maintel | james.tallentire@maintel.co.uk | sheet (backfill) |
+| 2026-09-12 | Abbie | Planhat | abbie.sharkey@planhat.com | sheet (backfill) |
+| 2026-09-13 | Adam | Financial Times | adam.wanas@ft.com | sheet (backfill) |
+| 2026-09-13 | Cary | Copado | cgibson@copado.com | sheet (backfill) |
+| 2026-09-13 | Joel | Emma | joel.jamieson@emmasys.com | sheet (backfill) |
+| 2026-09-13 | Mylene | Emplifi | mylene.guiraud@emplifi.io | sheet (backfill) |
+| 2026-09-13 | George | Recorded Future | george.greaves@recordedfuture.com | sheet (backfill) |
+| 2026-09-14 | Naomi | Wiz | naomi.hughes@wiz.io | sheet (backfill) |
+| 2026-09-14 | Veri | Vendelux | vkanda@vendelux.com | sheet (backfill) |
+| 2026-09-14 | Daniel | Salesforce | dabbasi@salesforce.com | sheet (backfill) |
+| 2026-09-14 | Dil | Klaviyo | dil.wendakoon@klaviyo.com | sheet (backfill) |
+| 2026-09-14 | Felix | Kinaxis | fkatzenmaier@kinaxis.com | sheet (backfill) |
+| 2026-09-15 | Marlon | Clearwater Analytics | marlon.algura@cwan.com | sheet (backfill) |
+| 2026-09-15 | Charmine | The Leadership Board | charmine.casinillo@theleadershipboard.com | sheet (backfill) |
+| 2026-09-15 | Ollie | Swap | oliver@swap-commerce.com | sheet (backfill) |
+| 2026-09-15 | Charlie | Ben | charlie.henrick@thanksben.com | sheet (backfill) |
+| 2026-09-15 | Charles | Sona | charles.marshall-stochmal@getsona.com | sheet (backfill) |
+| 2026-09-16 | Joshua | Ecoonline | joshua.chevelleau@ecoonline.com | sheet (backfill) |
+| 2026-09-16 | Nayl | Airtable | nayl.elyacoubi@airtable.com | sheet (backfill) |
+| 2026-09-16 | Keshini | Vertice | keshini.kendell@vertice.one | sheet (backfill) |
+| 2026-09-16 | Jasper | Creatoriq | jasper.miles@creatoriq.com | sheet (backfill) |
+| 2026-09-16 | George | Mindset Ai | george@mindset.ai | sheet (backfill) |
+| 2026-09-17 | William | 73 Strings | william.oliver-diaz@73strings.com | sheet (backfill) |
+| 2026-09-17 | Michael | Data Technology | mw@datatechnology.co.uk | sheet (backfill) |
+| 2026-09-18 | Lauren | Braze | lauren.hale@braze.com | sheet (backfill) |
+| 2026-09-18 | Emma | Attensi | emma.byrne@attensi.com | sheet (backfill) |
+| 2026-09-18 | Simon | Passentry | simon@passentry.com | sheet (backfill) |
+| 2026-09-18 | Yahia | Trustedtech | yahia.abbas@trustedtechteam.com | sheet (backfill) |
+| 2026-09-18 | Nori | Business Reporter | n.qerimaj@business-reporter.com | sheet (backfill) |
+| 2026-10-12 | Grant | Accountsiq | gleahy@accountsiq.com | sheet (backfill) |
+| 2026-10-12 | Fraser | Kolsquare | fraser.gausden@kolsquare.com | sheet (backfill) |
+| 2026-10-12 | Oli | Blackline | oli.hobman@blackline.com | sheet (backfill) |
+| 2026-10-12 | Paola | Paddle | paola.navarro@paddle.com | sheet (backfill) |
+| 2026-10-12 | James | Beyondtrust | jsamarji@beyondtrust.com | sheet (backfill) |
+| 2026-10-13 | Vikrant | Tuteck Technologies | vikrant.joshi@tuteck.co.uk | sheet (backfill) |
+| 2026-10-13 | Reza | SecurityHQ | reza.mahmood@securityhq.com | sheet (backfill) |
+
+_Last reconciled: 2026-10-13._
