@@ -20,6 +20,12 @@
 - **Resolution:** 2026-09-01 the routine was updated to reveal **incrementally**, dedup by **name+company before revealing**, skip catch-all/extrapolated, and page past recycled top candidates. The 2026-09-02 run then sent a full **5/5**.
 - **Note:** A durable lift requires an Apollo **paid plan** (removes the reveal cap).
 
+## ISSUE-003 — Apollo Free plan blocks prospect search; sourcing moved to Vibe Prospecting
+- **Status:** Mitigated (2026-10-13)
+- **Symptom:** On 2026-10-13 `apollo_agent_find_prospects` returned `PROFESSIONAL_PLAN_REQUIRED` and `mixed_people/api_search` returned `API_INACCESSIBLE`. The daily routine can no longer find new prospects on the Free plan.
+- **Resolution:** `agent/daily-run.md` now sources via the Vibe Prospecting MCP (senior sales leaders, London, `valid` email only, free credits only, no purchases). Apollo is not used in the run any more.
+- **Note:** Leaders (CRO/CCO/Head of Sales) replace BDR/SDR targets at Sevim's request. First leader sends: 2026-10-13 (rows 90-92 below).
+
 ## Send ledger (source of truth = Hostinger Sent folder)
 | Date | Name | Company | Email | Sheet row |
 |---|---|---|---|---|
@@ -48,6 +54,8 @@ Not sent (sourced only): Mehdi Rabia (Flatpay) — row 2, extrapolated email, ne
 Held in reserve: Scott Hermann (BDR, Aircall) — verified on Aug 31 but not sent (daily cap).
 
 **Recurrence:** ISSUE-001 recurred on 2026-09-03 (5 more sends not auto-logged), reconciled manually again. This confirms manual backfill is not a fix — the permanent fix is to **allowlist `script.google.com` + `script.googleusercontent.com`** in the cloud environment egress policy, or run a pull-based sync that lives outside the blocked environment.
+
+**2026-10-13 sends via Vibe Prospecting:** Metric (John-joe Walker, CCO), JCW Group (John Newton, CRO), Moodle (Dan Lehner, CCO). Sheet rows 90-92.
 
 **2026-10-13 reconciliation:** after the egress fix, 62 sends from 2026-09-04 → 2026-10-12 that had not been auto-logged were backfilled into the sheet (`gonderildi`, first name only, no Apollo credits spent) and the rows below were added. Apollo credits sat at 0 from 2026-09-19 → 2026-10-11 (daily runs stopped), and reset on 2026-10-11.
 

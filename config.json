@@ -1,6 +1,5 @@
 {
   "$comment": "Prospect Finder — daily London sales outreach automation. Edit the TODO values after setup (see docs/setup.md).",
-
   "run": {
     "$comment": "SAFE MODE — aiandtech.cloud was suspended for spam-like volume. Start low, ramp slowly, keep it human-paced. daily_cap is the ceiling for TODAY; the effective cap is the smaller of daily_cap and the warmup_ramp value for the current day.",
     "daily_cap": 5,
@@ -9,16 +8,23 @@
     "stop_if_credits_below": 5,
     "warmup_start_date": "2026-08-28",
     "warmup_ramp": [
-      { "from_day": 1, "cap": 5 }
+      {
+        "from_day": 1,
+        "cap": 5
+      }
     ],
-    "pace_minutes_between_sends": [5, 5],
+    "pace_minutes_between_sends": [
+      5,
+      5
+    ],
     "send_window_local": "09:00-18:00",
     "pause_if_recent_bounces_at_least": 2,
     "skip_role_based_emails": true
   },
-
   "icp": {
-    "person_locations": ["London, England, United Kingdom"],
+    "person_locations": [
+      "London, England, United Kingdom"
+    ],
     "person_titles": [
       "Sales Development Representative",
       "Business Development Representative",
@@ -27,24 +33,53 @@
       "Sales Manager",
       "Head of Sales"
     ],
-    "person_seniorities": ["entry", "senior", "manager", "head"],
-    "exclude_titles": ["Sales Assistant", "Retail Sales", "Car Sales", "Sales Advisor"]
+    "person_seniorities": [
+      "entry",
+      "senior",
+      "manager",
+      "head"
+    ],
+    "exclude_titles": [
+      "Sales Assistant",
+      "Retail Sales",
+      "Car Sales",
+      "Sales Advisor"
+    ],
+    "sourcing": {
+      "provider": "vibe_prospecting",
+      "note": "Apollo Free cannot search since 2026-10-13. Senior sales leaders in London, valid email only. See agent/daily-run.md step 3.",
+      "job_department": [
+        "sales"
+      ],
+      "job_level": [
+        "director",
+        "vice president",
+        "c-suite"
+      ],
+      "prospect_country_code": [
+        "GB"
+      ],
+      "filter_city": "london",
+      "company_size": [
+        "11-50",
+        "51-200",
+        "201-500"
+      ],
+      "email_status": "valid"
+    }
   },
-
   "sheet": {
     "spreadsheet_id": "1gvzrBqyZKBhAkr0UWF7_8r2hRU5um26SZaLkHk5sOdY",
     "tab": "london_sales",
     "apps_script_url": "https://script.google.com/macros/s/AKfycbyuRdSM2Tw7TlS-GlHUXaTpyyKb4GtPP_CCJVoSNfN_j1dCyGHlvY2AwoXRXHeOCmtm2A/exec",
     "apps_script_secret": "sevimsoffice"
   },
-
   "email": {
     "sender": "sevim@aiandtech-info.com",
     "display_name": "Sevim Durmus",
     "mailbox_resource_id": "ACb7c1647a1f52150d6b53cd3955da",
     "reply_to": "sevim@aiandtech-info.com"
   },
-
   "offer": {
     "company": "AI & Tech",
     "website": "https://aiandtech.cloud",
