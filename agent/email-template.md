@@ -10,7 +10,7 @@ except the website in the signature. One idea, one soft CTA.
 - Short, human, lower-case-ish subject. No clickbait, no "RE:" fakery.
 
 ## Personalization (required, per prospect)
-1. `{{first_name}}` — from Apollo.
+1. `{{first_name}}` — from the prospect data.
 2. `{{opener}}` — ONE specific line about *their role or company* (the `neden_simdi` / "why now"
    column). Style examples (note: commas, no dashes):
    - "You're running outbound as an AE at {{company}}, which usually means research and follow-up
@@ -19,6 +19,13 @@ except the website in the signature. One idea, one soft CTA.
      time."
    Never generic ("I hope this finds you well"). If you can't write a specific opener, skip the
    person rather than send filler.
+
+## Senior sales leaders (CRO, CCO, Head of Sales, Directors, VPs)
+Since 2026-10-13 prospects are mostly leaders, so talk about their *team*, not "a rep's plate".
+Use the "sales team" wording in the body, e.g. "take the manual part of outbound off a sales team's
+plate" and "whether it fits how your team sells". The opener should name their role and company.
+Subject example: `quick idea for sales at {{company}}`. Everything else (no dashes, opt-out line,
+postal address) is unchanged.
 
 ## Body (keep to ~80–110 words)
 

@@ -7,7 +7,13 @@ sales / outreach. These are the people who feel the pain our offer removes.
 and personalization. A salesperson who spends hours each day researching and writing outreach
 is the person who most immediately values that.
 
-## Apollo sourcing (via `apollo_agent_find_prospects`)
+## Current sourcing: Vibe Prospecting (since 2026-10-13)
+Apollo Free no longer allows search. Target senior sales decision makers (Director, VP, C-suite in
+the sales department, e.g. CRO, CCO, Head of Sales) at 11-500 employee companies, based in London,
+with a `valid` work email. Juniors (BDR/SDR) were dropped as targets: Sevim wants people who can
+buy. See `agent/daily-run.md` step 3 for the exact filters and gotchas.
+
+## (Legacy) Apollo sourcing via `apollo_agent_find_prospects` — no longer usable on Free
 
 > The raw `mixed_people/api_search` API is **blocked on the Free plan** (`API_INACCESSIBLE`).
 > Use the `apollo_agent_find_prospects` agent tool instead — verified working, ~36,660 matches for
